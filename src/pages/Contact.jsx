@@ -8,7 +8,7 @@ export default function Contact() {
       <SEO
         title="Contact Abuja Service Hub"
         description="Call, WhatsApp or send a message to Abuja Service Hub. We help you find trusted providers across Abuja."
-        canonical="https://https://abuja-service-hub.vercel.app/contact"
+        canonical="https://abuja-service-hub.vercel.app/contact"
       />
       <section className="section">
         <div className="container">

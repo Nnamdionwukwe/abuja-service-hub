@@ -30,7 +30,7 @@ export default function Areas() {
       <SEO
         title="Abuja Areas We Cover"
         description="Service coverage by Abuja area — Apo, Lugbe, Lokogoma, Wuse, Kubwa, Karu, Garki, Gudu, Galadimawa, Kado, Nyanya and Central Business District."
-        canonical="https://abujaservicehub.ng/areas"
+        canonical="https://abuja-service-hub.vercel.app/areas"
       />
       <section className="section">
         <div className="container">

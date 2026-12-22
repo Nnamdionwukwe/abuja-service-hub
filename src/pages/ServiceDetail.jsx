@@ -17,7 +17,7 @@ export default function ServiceDetail() {
       <SEO
         title={`${service.title} in Abuja`}
         description={service.short}
-        canonical={`https://abujaservicehub.ng/services/${service.slug}`}
+        canonical={`https://abuja-service-hub.vercel.app/services/${service.slug}`}
         schema={{
           "@context": "https://schema.org",
           "@type": "Service",

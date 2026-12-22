@@ -23,7 +23,7 @@ export default function Services() {
       <SEO
         title="All Services in Abuja"
         description="Browse housing, solar, cleaning, logistics, education, healthcare and security services in Abuja. Filter by keyword or area."
-        canonical="https://abujaservicehub.ng/services"
+        canonical="https://abuja-service-hub.vercel.app/services"
       />
       <section className="section">
         <div className="container">

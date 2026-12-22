@@ -11,12 +11,12 @@ export default function Home() {
       <SEO
         title="Find Trusted Services in Abuja"
         description="Housing, solar, cleaning, logistics, education, healthcare and security services in Abuja. Compare providers by area — Apo, Lugbe, Lokogoma, Wuse, Kubwa."
-        canonical="https://abujaservicehub.ng/"
+        canonical="https://abuja-service-hub.vercel.app/"
         schema={{
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Abuja Service Hub",
-          url: "https://abujaservicehub.ng/",
+          url: "https://abuja-service-hub.vercel.app/",
           areaServed: "Abuja, FCT, Nigeria",
         }}
       />

@@ -92,3 +92,10 @@
     padding: 20px;
   }
 }
+.error {
+  background: #fdecec;
+  color: #b42318;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}

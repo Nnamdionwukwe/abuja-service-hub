@@ -1,22 +1,44 @@
 import { useState } from "react";
+import { supabase } from "../lib/supabase";
 import styles from "./LeadForm.module.css";
 
 export default function LeadForm({
   service = "",
   heading = "Request a callback",
   compact = false,
+  source = "website",
 }) {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+    setError("");
     setLoading(true);
-    // Replace with real endpoint (Formspree / Netlify Forms / your API)
-    setTimeout(() => {
-      setLoading(false);
-      setSent(true);
-    }, 700);
+
+    const form = e.target;
+    const payload = {
+      name: form.name.value.trim(),
+      phone: form.phone.value.trim(),
+      email: form.email.value.trim() || null,
+      area: form.area.value.trim() || null,
+      service: service || form.service?.value || "General",
+      message: form.message.value.trim(),
+      source,
+    };
+
+    const { error: dbError } = await supabase.from("leads").insert([payload]);
+
+    setLoading(false);
+
+    if (dbError) {
+      console.error("Supabase insert error:", dbError);
+      setError("Could not send request. Please try again or WhatsApp us.");
+      return;
+    }
+
+    setSent(true);
   };
 
   if (sent) {
@@ -38,6 +60,8 @@ export default function LeadForm({
       onSubmit={onSubmit}
     >
       <h3 className={styles.heading}>{heading}</h3>
+
+      {error && <div className={styles.error}>{error}</div>}
 
       <div className={styles.row}>
         <label>

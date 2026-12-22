@@ -1,13 +1,47 @@
 import { useState } from "react";
-import SEO from "../components/SEO.jsx";
+import SEO from "../components/SEO";
 import { SERVICES } from "../data/services";
+import { supabase } from "../lib/supabase";
 import styles from "./ListYourService.module.css";
 
 export default function ListYourService() {
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    const f = e.target;
+    const businessName = f.businessName.value.trim();
+    const yourName = f.yourName.value.trim();
+    const phone = f.phone.value.trim();
+    const email = f.email.value.trim();
+    const category = f.category.value;
+    const areas = f.areas.value.trim();
+    const about = f.about.value.trim();
+
+    const payload = {
+      name: `${businessName} (${yourName})`,
+      phone,
+      email,
+      area: areas || null,
+      service: category,
+      message: `Provider application.\nBusiness: ${businessName}\nContact: ${yourName}\nAbout: ${about}`,
+      source: "provider",
+    };
+
+    const { error: dbError } = await supabase.from("leads").insert([payload]);
+    setLoading(false);
+
+    if (dbError) {
+      console.error("Provider insert error:", dbError);
+      setError("Could not submit application. Please try again.");
+      return;
+    }
+
     setSent(true);
   };
 
@@ -16,7 +50,7 @@ export default function ListYourService() {
       <SEO
         title="List Your Service in Abuja"
         description="Are you a service provider in Abuja? Join Abuja Service Hub and receive leads from residents and businesses in your area."
-        canonical="https://abujaservicehub.ng/list-your-service"
+        canonical="https://abuja-service-hub.vercel.app/list-your-service"
       />
       <section className="section">
         <div className="container">
@@ -57,27 +91,41 @@ export default function ListYourService() {
               ) : (
                 <form className={styles.form} onSubmit={onSubmit}>
                   <h3>Provider application</h3>
+                  {error && <div className={styles.error}>{error}</div>}
+
                   <label>
                     Business name
                     <input
                       type="text"
+                      name="businessName"
                       required
                       placeholder="e.g. ClearHome Cleaning"
                     />
                   </label>
                   <label>
                     Your name
-                    <input type="text" required placeholder="Full name" />
+                    <input
+                      type="text"
+                      name="yourName"
+                      required
+                      placeholder="Full name"
+                    />
                   </label>
                   <div className={styles.row}>
                     <label>
                       Phone / WhatsApp
-                      <input type="tel" required placeholder="0803 000 0000" />
+                      <input
+                        type="tel"
+                        name="phone"
+                        required
+                        placeholder="0803 000 0000"
+                      />
                     </label>
                     <label>
                       Email
                       <input
                         type="email"
+                        name="email"
                         required
                         placeholder="you@business.com"
                       />
@@ -85,10 +133,12 @@ export default function ListYourService() {
                   </div>
                   <label>
                     Service category
-                    <select required>
-                      <option value="">Select a category</option>
+                    <select name="category" required defaultValue="">
+                      <option value="" disabled>
+                        Select a category
+                      </option>
                       {SERVICES.map((s) => (
-                        <option key={s.slug} value={s.slug}>
+                        <option key={s.slug} value={s.title}>
                           {s.title}
                         </option>
                       ))}
@@ -98,18 +148,24 @@ export default function ListYourService() {
                     Areas you cover
                     <input
                       type="text"
+                      name="areas"
                       placeholder="e.g. Apo, Lugbe, Lokogoma"
                     />
                   </label>
                   <label>
                     Tell us about your business
                     <textarea
+                      name="about"
                       rows={4}
                       placeholder="What do you offer, how long have you been operating?"
                     />
                   </label>
-                  <button type="submit" className="btn btn-primary">
-                    Submit application
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={loading}
+                  >
+                    {loading ? "Submitting..." : "Submit application"}
                   </button>
                 </form>
               )}

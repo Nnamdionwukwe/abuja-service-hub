@@ -1,0 +1,53 @@
+.wrap {
+  min-height: calc(100vh - var(--nav-h) - 80px);
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+}
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-lg);
+}
+.title {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+.sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.error {
+  background: #fdecec;
+  color: #b42318;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.card input {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  background: var(--bg);
+}
+.card input:focus {
+  outline: none;
+  border-color: var(--green);
+  background: #fff;
+}

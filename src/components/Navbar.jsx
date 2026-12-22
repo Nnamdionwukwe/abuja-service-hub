@@ -29,7 +29,13 @@ export default function Navbar() {
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <div className={`container ${styles.inner}`}>
         <Link to="/" className={styles.logo}>
-          <span className={styles.logoMark}>A</span>
+          <span className={styles.logoMark}>
+            <img
+              className={styles.logoMarkImg}
+              src="/abujaserviceslogo.JPG"
+              alt="Abuja Service Hub logo"
+            />
+          </span>
           <span>Abuja Service Hub</span>
         </Link>
 

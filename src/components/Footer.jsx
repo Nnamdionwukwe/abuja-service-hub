@@ -9,7 +9,13 @@ export default function Footer() {
         <div className={styles.grid}>
           <div className={styles.brand}>
             <div className={styles.logo}>
-              <span className={styles.logoMark}>A</span>
+              <span className={styles.logoMark}>
+                <img
+                  className={styles.logoMarkImg}
+                  src="/abujaserviceslogo.JPG"
+                  alt="Abuja Service Hub"
+                />
+              </span>
               <span>Abuja Service Hub</span>
             </div>
             <p>
@@ -56,16 +62,16 @@ export default function Footer() {
               </li>
             </ul>
             <div className={styles.contact}>
-              <a href="tel:+2348000000000">📞 +234 800 000 0000</a>
+              <a href="tel:+2347038689373">📞 +234 703 868 9373</a>
               <a
-                href="https://wa.me/2348000000000"
+                href="https://wa.me/2347038689373"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 💬 WhatsApp Us
               </a>
-              <a href="mailto:hello@abujaservicehub.ng">
-                ✉️ hello@abujaservicehub.ng
+              <a href="mailto:hello@hello@gestechcom.com">
+                ✉️ hello@gestechcom.com
               </a>
             </div>
           </div>

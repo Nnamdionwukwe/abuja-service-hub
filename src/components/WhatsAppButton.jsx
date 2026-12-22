@@ -3,7 +3,7 @@ import styles from "./WhatsAppButton.module.css";
 export default function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/2348000000000?text=Hello%20Abuja%20Service%20Hub%2C%20I%20need%20help%20finding%20a%20service."
+      href="https://wa.me/2347038689373?text=Hello%20Abuja%20Service%20Hub%2C%20I%20need%20help%20finding%20a%20service."
       target="_blank"
       rel="noopener noreferrer"
       className={styles.float}

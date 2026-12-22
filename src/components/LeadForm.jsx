@@ -2,6 +2,8 @@ import { useState } from "react";
 import { supabase } from "../lib/supabase";
 import styles from "./LeadForm.module.css";
 
+const inputStyle = { fontSize: "16px" };
+
 export default function LeadForm({
   service = "",
   heading = "Request a callback",
@@ -85,22 +87,39 @@ export default function LeadForm({
             name="name"
             required
             placeholder="e.g. Amina Bello"
+            style={inputStyle}
           />
         </label>
         <label>
           Phone / WhatsApp
-          <input type="tel" name="phone" required placeholder="0803 000 0000" />
+          <input
+            type="tel"
+            name="phone"
+            required
+            placeholder="0803 000 0000"
+            style={inputStyle}
+          />
         </label>
       </div>
 
       <div className={styles.row}>
         <label>
           Email
-          <input type="email" name="email" placeholder="you@email.com" />
+          <input
+            type="email"
+            name="email"
+            placeholder="you@email.com"
+            style={inputStyle}
+          />
         </label>
         <label>
           Area in Abuja
-          <input type="text" name="area" placeholder="e.g. Apo, Lugbe, Wuse" />
+          <input
+            type="text"
+            name="area"
+            placeholder="e.g. Apo, Lugbe, Wuse"
+            style={inputStyle}
+          />
         </label>
       </div>
 
@@ -113,6 +132,7 @@ export default function LeadForm({
           rows={compact ? 3 : 4}
           placeholder="Tell us briefly what you're looking for..."
           required
+          style={inputStyle}
         />
       </label>
 

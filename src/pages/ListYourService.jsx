@@ -4,6 +4,8 @@ import { SERVICES } from "../data/services";
 import { supabase } from "../lib/supabase";
 import styles from "./ListYourService.module.css";
 
+const inputStyle = { fontSize: "16px" };
+
 export default function ListYourService() {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -115,6 +117,7 @@ export default function ListYourService() {
                       name="businessName"
                       required
                       placeholder="e.g. ClearHome Cleaning"
+                      style={inputStyle}
                     />
                   </label>
                   <label>
@@ -124,6 +127,7 @@ export default function ListYourService() {
                       name="yourName"
                       required
                       placeholder="Full name"
+                      style={inputStyle}
                     />
                   </label>
                   <div className={styles.row}>
@@ -134,6 +138,7 @@ export default function ListYourService() {
                         name="phone"
                         required
                         placeholder="0803 000 0000"
+                        style={inputStyle}
                       />
                     </label>
                     <label>
@@ -143,12 +148,18 @@ export default function ListYourService() {
                         name="email"
                         required
                         placeholder="you@business.com"
+                        style={inputStyle}
                       />
                     </label>
                   </div>
                   <label>
                     Service category
-                    <select name="category" required defaultValue="">
+                    <select
+                      name="category"
+                      required
+                      defaultValue=""
+                      style={inputStyle}
+                    >
                       <option value="" disabled>
                         Select a category
                       </option>
@@ -165,6 +176,7 @@ export default function ListYourService() {
                       type="text"
                       name="areas"
                       placeholder="e.g. Apo, Lugbe, Lokogoma"
+                      style={inputStyle}
                     />
                   </label>
                   <label>
@@ -173,6 +185,7 @@ export default function ListYourService() {
                       name="about"
                       rows={4}
                       placeholder="What do you offer, how long have you been operating?"
+                      style={inputStyle}
                     />
                   </label>
                   <button

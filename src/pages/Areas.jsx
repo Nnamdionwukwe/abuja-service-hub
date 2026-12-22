@@ -52,15 +52,19 @@ export default function Areas() {
                       "Active demand across multiple service categories."}
                   </p>
                   <div className={styles.links}>
-                    {SERVICES.slice(0, 4).map((s) => (
-                      <Link
-                        key={s.slug}
-                        to={`/services/${s.slug}`}
-                        className={styles.link}
-                      >
-                        {s.icon} {s.title}
-                      </Link>
-                    ))}
+                    {SERVICES.slice(0, 6).map((s) => {
+                      const Icon = s.icon;
+                      return (
+                        <Link
+                          key={s.slug}
+                          to={`/services/${s.slug}`}
+                          className={styles.link}
+                        >
+                          <Icon size={14} style={{ marginRight: 6 }} />
+                          {s.title}
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               );

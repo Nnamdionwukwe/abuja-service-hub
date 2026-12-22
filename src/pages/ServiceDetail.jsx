@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from "react-router-dom";
-import SEO from "../components/SEO.jsx";
+import SEO from "../components/SEO";
 import LeadForm from "../components/LeadForm";
 import { getServiceBySlug, SERVICES } from "../data/services";
 import styles from "./ServiceDetail.module.css";
@@ -11,6 +11,7 @@ export default function ServiceDetail() {
   if (!service) return <Navigate to="/services" replace />;
 
   const related = SERVICES.filter((s) => s.slug !== slug).slice(0, 3);
+  const Icon = service.icon;
 
   return (
     <>
@@ -41,9 +42,12 @@ export default function ServiceDetail() {
           <div className={styles.heroInner}>
             <div
               className={styles.icon}
-              style={{ background: `${service.color}20`, color: service.color }}
+              style={{
+                background: `${service.color}20`,
+                color: service.color,
+              }}
             >
-              {service.icon}
+              <Icon size={32} />
             </div>
             <h1>{service.title}</h1>
             <p className="lead">{service.tagline}</p>
@@ -52,7 +56,9 @@ export default function ServiceDetail() {
                 📞 Call now
               </a>
               <a
-                href={`https://wa.me/${service.ctaWhatsApp}?text=${encodeURIComponent(`Hello, I need ${service.title} in Abuja.`)}`}
+                href={`https://wa.me/${service.ctaWhatsApp}?text=${encodeURIComponent(
+                  `Hello, I need ${service.title} in Abuja.`,
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-accent"
@@ -115,24 +121,27 @@ export default function ServiceDetail() {
         <div className="container">
           <h2>Related services</h2>
           <div className={styles.related}>
-            {related.map((r) => (
-              <Link
-                key={r.slug}
-                to={`/services/${r.slug}`}
-                className={styles.relCard}
-              >
-                <span
-                  className={styles.relIcon}
-                  style={{ background: `${r.color}18`, color: r.color }}
+            {related.map((r) => {
+              const RIcon = r.icon;
+              return (
+                <Link
+                  key={r.slug}
+                  to={`/services/${r.slug}`}
+                  className={styles.relCard}
                 >
-                  {r.icon}
-                </span>
-                <div>
-                  <strong>{r.title}</strong>
-                  <p>{r.short}</p>
-                </div>
-              </Link>
-            ))}
+                  <span
+                    className={styles.relIcon}
+                    style={{ background: `${r.color}18`, color: r.color }}
+                  >
+                    <RIcon size={22} />
+                  </span>
+                  <div>
+                    <strong>{r.title}</strong>
+                    <p>{r.short}</p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

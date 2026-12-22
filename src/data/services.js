@@ -1,3 +1,17 @@
+import {
+  FaHome,
+  FaSolarPanel,
+  FaBroom,
+  FaTruck,
+  FaGraduationCap,
+  FaHospital,
+  FaShieldAlt,
+  FaCar,
+  FaHotel,
+  FaUtensils,
+  FaHardHat,
+} from "react-icons/fa";
+
 export const AREAS = [
   "Apo",
   "Lugbe",
@@ -19,7 +33,7 @@ export const SERVICES = [
     title: "Housing & Rentals",
     short:
       "Find rentals, short-lets and property managers in high-demand Abuja districts.",
-    icon: "🏠",
+    icon: FaHome,
     tagline:
       "The tightest rental market in Abuja — 25.9 searches per listing in Apo.",
     demandSignal:
@@ -52,7 +66,7 @@ export const SERVICES = [
     title: "Solar & Alternative Energy",
     short:
       "Installers for hybrid systems, inverters and maintenance across Abuja.",
-    icon: "☀️",
+    icon: FaSolarPanel,
     tagline:
       "480 monthly searches, difficulty 6 — only 6 of 13 verified companies show up on Google.",
     demandSignal:
@@ -84,7 +98,7 @@ export const SERVICES = [
     slug: "professional-cleaning",
     title: "Professional Cleaning",
     short: "Residential, office and post-construction cleaning services.",
-    icon: "🧹",
+    icon: FaBroom,
     tagline:
       "Rapid urbanisation and dual-income households are outpacing provider coverage.",
     demandSignal:
@@ -110,7 +124,7 @@ export const SERVICES = [
     title: "Logistics & Delivery",
     short:
       "Last-mile, courier and haulage services, especially in satellite towns.",
-    icon: "🚚",
+    icon: FaTruck,
     tagline:
       "Satellite towns like Kubwa, Lugbe and Nyanya are under-served relative to central districts.",
     demandSignal:
@@ -143,7 +157,7 @@ export const SERVICES = [
     title: "Quality Education & Training",
     short:
       "Nursery, primary, specialised training and professional certification.",
-    icon: "🎓",
+    icon: FaGraduationCap,
     tagline:
       "Mid-tier quality options in expanding residential zones remain constrained.",
     demandSignal:
@@ -169,7 +183,7 @@ export const SERVICES = [
     title: "Private Healthcare",
     short:
       "Diagnostics, specialist clinics, dental, physiotherapy and fertility.",
-    icon: "🏥",
+    icon: FaHospital,
     tagline:
       "Population growth and public-system strain keep private demand strong.",
     demandSignal:
@@ -194,7 +208,7 @@ export const SERVICES = [
     slug: "security-services",
     title: "Security Services",
     short: "Private guards, CCTV, access control and smart home security.",
-    icon: "🛡️",
+    icon: FaShieldAlt,
     tagline: "Strong demand in premium residential and commercial zones.",
     demandSignal:
       "Strong in premium residential and commercial zones. Private guards, CCTV, access control and smart home security are in steady demand as estates and businesses expand.",
@@ -213,6 +227,121 @@ export const SERVICES = [
     ],
     ctaPhone: "+2348000000007",
     ctaWhatsApp: "2348000000007",
+  },
+  {
+    slug: "car-hire-abuja",
+    title: "Car Hire Services",
+    short:
+      "Reliable car hire, airport transfers and chauffeur services across Abuja.",
+    icon: FaCar,
+    tagline:
+      "1,600 monthly searches — one of the highest-volume service queries in Abuja.",
+    demandSignal:
+      "Car hire is consistently one of the top searched services in Abuja, driven by government, corporate, diplomatic and airport transfer needs. Search volume sits at 1,600/month with low difficulty (12/100), meaning providers who appear early can capture significant traffic.",
+    hotspots: [
+      "Airport",
+      "Central Business District",
+      "Maitama",
+      "Wuse",
+      "Asokoro",
+      "Garki",
+    ],
+    color: "#2B6CB0",
+    stats: [
+      { label: "Monthly searches", value: "1,600" },
+      { label: "Search difficulty", value: "12/100" },
+      { label: "Demand driver", value: "Corporate + airport" },
+    ],
+    whatWeHelpWith: [
+      "Airport pick-up and drop-off",
+      "Corporate and diplomatic car hire",
+      "Self-drive and chauffeur options",
+      "Long-term and daily rentals",
+    ],
+    ctaPhone: "+2348000000008",
+    ctaWhatsApp: "2348000000008",
+  },
+  {
+    slug: "hotels-abuja",
+    title: "Hotels in Abuja",
+    short: "Find hotels and short-stay accommodation across Abuja districts.",
+    icon: FaHotel,
+    tagline: "1,600 monthly searches for hotels in Abuja districts.",
+    demandSignal:
+      'Hotel searches in Abuja are consistently high, especially around Garki, Wuse and Maitama. Both business travellers and tourists search "hotels in Abuja Garki" with ~1,600 searches/month (difficulty 20/100).',
+    hotspots: [
+      "Garki",
+      "Wuse",
+      "Maitama",
+      "Asokoro",
+      "Jabi",
+      "Central Business District",
+    ],
+    color: "#B7791F",
+    stats: [
+      { label: "Monthly searches", value: "1,600" },
+      { label: "Search difficulty", value: "20/100" },
+      { label: "Key district", value: "Garki" },
+    ],
+    whatWeHelpWith: [
+      "Hotels in Garki, Wuse, Maitama and Asokoro",
+      "Short-stay and serviced apartments",
+      "Business and conference accommodation",
+      "Airport-area lodging",
+    ],
+    ctaPhone: "+2348000000009",
+    ctaWhatsApp: "2348000000009",
+  },
+  {
+    slug: "restaurant-abuja",
+    title: "Restaurants in Abuja",
+    short:
+      "Discover restaurants across Abuja — from quick bites to fine dining.",
+    icon: FaUtensils,
+    tagline: '590 monthly searches for "restaurant in Abuja" — steady demand.',
+    demandSignal:
+      "Restaurant searches in Abuja average ~590/month with difficulty 20/100. The city's growing professional and expatriate population keeps demand steady for both local and international cuisine.",
+    hotspots: ["Wuse", "Maitama", "Garki", "Jabi", "Asokoro", "Gwarinpa"],
+    color: "#C53030",
+    stats: [
+      { label: "Monthly searches", value: "590" },
+      { label: "Search difficulty", value: "20/100" },
+      { label: "Demand trend", value: "Steady" },
+    ],
+    whatWeHelpWith: [
+      "Local and continental dining",
+      "Corporate and event catering",
+      "Quick-service and delivery-friendly spots",
+      "Fine dining and hotel restaurants",
+    ],
+    ctaPhone: "+2348000000010",
+    ctaWhatsApp: "2348000000010",
+  },
+  {
+    slug: "construction-company-abuja",
+    title: "Construction Companies",
+    short:
+      "Find construction companies for building, renovation and infrastructure in Abuja.",
+    icon: FaHardHat,
+    tagline:
+      "320 monthly searches — strong demand for reliable builders in FCT.",
+    demandSignal:
+      "Abuja's housing deficit (~1.7 million units) and rapid estate development drive steady demand for construction companies. Search volume is ~320/month with difficulty 21/100, and clients often search by area and project type.",
+    hotspots: ["Lugbe", "Apo", "Kubwa", "Gwarinpa", "Maitama", "Lokogoma"],
+    color: "#4A5568",
+    stats: [
+      { label: "Monthly searches", value: "320" },
+      { label: "Search difficulty", value: "21/100" },
+      { label: "Housing deficit", value: "1.7M units" },
+    ],
+    whatWeHelpWith: [
+      "Residential building and estates",
+      "Renovation and remodelling",
+      "Commercial and office construction",
+      "Infrastructure and civil works",
+    ],
+    ctaPhone: "+2348000000011",
+    ctaWhatsApp: "2348000000011",
   },
 ];
 

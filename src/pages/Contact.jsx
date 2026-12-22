@@ -8,7 +8,7 @@ export default function Contact() {
       <SEO
         title="Contact Abuja Service Hub"
         description="Call, WhatsApp or send a message to Abuja Service Hub. We help you find trusted providers across Abuja."
-        canonical="https://abujaservicehub.ng/contact"
+        canonical="https://https://abuja-service-hub.vercel.app/contact"
       />
       <section className="section">
         <div className="container">
@@ -22,15 +22,15 @@ export default function Contact() {
               </p>
 
               <div className={styles.contacts}>
-                <a href="tel:+2348000000000" className={styles.contactCard}>
+                <a href="tel:+2347038689373" className={styles.contactCard}>
                   <span className={styles.contactIcon}>📞</span>
                   <div>
                     <strong>Call us</strong>
-                    <span>+234 800 000 0000</span>
+                    <span>+234 703 868 9373</span>
                   </div>
                 </a>
                 <a
-                  href="https://wa.me/2348000000000"
+                  href="https://wa.me/2347038689373"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.contactCard}
@@ -48,7 +48,7 @@ export default function Contact() {
                   <span className={styles.contactIcon}>✉️</span>
                   <div>
                     <strong>Email</strong>
-                    <span>hello@abujaservicehub.ng</span>
+                    <span>hello@gestechcom.com</span>
                   </div>
                 </a>
               </div>

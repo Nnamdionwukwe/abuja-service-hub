@@ -33,15 +33,30 @@ export default function ListYourService() {
       source: "provider",
     };
 
-    const { error: dbError } = await supabase.from("leads").insert([payload]);
-    setLoading(false);
+    // 1. Save provider application to Supabase
+    const { data, error: dbError } = await supabase
+      .from("leads")
+      .insert([payload])
+      .select()
+      .single();
 
     if (dbError) {
       console.error("Provider insert error:", dbError);
+      setLoading(false);
       setError("Could not submit application. Please try again.");
       return;
     }
 
+    // 2. Trigger instant email notification to info@gestechcom.com
+    try {
+      await supabase.functions.invoke("notify-lead", {
+        body: { record: data || payload },
+      });
+    } catch (fnError) {
+      console.warn("Email notify failed (non-fatal):", fnError);
+    }
+
+    setLoading(false);
     setSent(true);
   };
 

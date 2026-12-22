@@ -28,16 +28,30 @@ export default function LeadForm({
       source,
     };
 
-    const { error: dbError } = await supabase.from("leads").insert([payload]);
-
-    setLoading(false);
+    // 1. Save lead to Supabase
+    const { data, error: dbError } = await supabase
+      .from("leads")
+      .insert([payload])
+      .select()
+      .single();
 
     if (dbError) {
       console.error("Supabase insert error:", dbError);
+      setLoading(false);
       setError("Could not send request. Please try again or WhatsApp us.");
       return;
     }
 
+    // 2. Trigger instant email notification to info@gestechcom.com
+    try {
+      await supabase.functions.invoke("notify-lead", {
+        body: { record: data || payload },
+      });
+    } catch (fnError) {
+      console.warn("Email notify failed (non-fatal):", fnError);
+    }
+
+    setLoading(false);
     setSent(true);
   };
 

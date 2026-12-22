@@ -1,27 +1,132 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NG">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/abujaserviceslogo.JPG" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Favicon & Touch Icons -->
+    <link rel="icon" type="image/jpeg" href="/abujaserviceslogo.JPG" />
+    <link rel="apple-touch-icon" href="/abujaserviceslogo.JPG" />
     <meta name="theme-color" content="#0B6E4F" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Abuja Service Hub" />
+
+    <!-- Primary SEO -->
     <title>Abuja Service Hub — Find Trusted Services in Abuja</title>
     <meta
       name="description"
       content="Find trusted housing, solar, cleaning, logistics, education, healthcare and security services in Abuja. Compare providers by area: Apo, Lugbe, Lokogoma, Wuse, Kubwa and more."
     />
-    <link rel="canonical" href="https://abujaservicehub.ng/" />
+    <meta
+      name="keywords"
+      content="Abuja services, housing in Abuja, solar company Abuja, cleaning services Abuja, logistics Abuja, private schools Abuja, hospitals Abuja, security services Abuja, Apo rentals, Lugbe services"
+    />
+    <link rel="canonical" href="https://abuja-service-hub.vercel.app/" />
+
+    <!-- Crawler & AI Optimization -->
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="author" content="Abuja Service Hub" />
+    <meta name="geo.region" content="NG-FC" />
+    <meta name="geo.placename" content="Abuja, FCT, Nigeria" />
+    <meta name="geo.position" content="9.0765;7.3986" />
+    <meta name="ICBM" content="9.0765, 7.3986" />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abuja Service Hub" />
+    <meta
+      property="og:title"
+      content="Abuja Service Hub — Find Trusted Services in Abuja"
+    />
+    <meta
+      property="og:description"
+      content="Find trusted housing, solar, cleaning, logistics, education, healthcare and security services in Abuja. Compare providers by area: Apo, Lugbe, Lokogoma, Wuse, Kubwa and more."
+    />
+    <meta property="og:url" content="https://abuja-service-hub.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://abuja-service-hub.vercel.app/abujaserviceslogo.JPG"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Abuja Service Hub — Find Trusted Services in Abuja"
+    />
+    <meta
+      name="twitter:description"
+      content="Find trusted housing, solar, cleaning, logistics, education, healthcare and security services in Abuja."
+    />
+    <meta
+      name="twitter:image"
+      content="https://abuja-service-hub.vercel.app/abujaserviceslogo.JPG"
+    />
+
+    <!-- Structured Data: WebSite + ProfessionalService Graph -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Abuja Service Hub",
-        "url": "https://abujaservicehub.ng/",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://abujaservicehub.ng/services?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://abuja-service-hub.vercel.app/#website",
+            "url": "https://abuja-service-hub.vercel.app/",
+            "name": "Abuja Service Hub",
+            "description": "Abuja's demand-led service directory connecting residents and businesses with trusted providers across housing, solar, cleaning, logistics, education, healthcare and security.",
+            "inLanguage": "en-NG",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://abuja-service-hub.vercel.app/services?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://abuja-service-hub.vercel.app/#organization",
+            "name": "Abuja Service Hub",
+            "url": "https://abuja-service-hub.vercel.app/",
+            "logo": "https://abuja-service-hub.vercel.app/abujaserviceslogo.JPG",
+            "image": "https://abuja-service-hub.vercel.app/abujaserviceslogo.JPG",
+            "description": "Find trusted housing, solar, cleaning, logistics, education, healthcare and security services in Abuja.",
+            "areaServed": {
+              "@type": "City",
+              "name": "Abuja",
+              "containedInPlace": {
+                "@type": "AdministrativeArea",
+                "name": "Federal Capital Territory, Nigeria"
+              }
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Abuja",
+              "addressRegion": "FCT",
+              "addressCountry": "NG"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 9.0765,
+              "longitude": 7.3986
+            },
+            "priceRange": "$$",
+            "knowsAbout": [
+              "Housing and Rentals in Abuja",
+              "Solar and Alternative Energy in Abuja",
+              "Professional Cleaning Services in Abuja",
+              "Logistics and Delivery in Abuja",
+              "Quality Education in Abuja",
+              "Private Healthcare in Abuja",
+              "Security Services in Abuja"
+            ]
+          }
+        ]
       }
     </script>
   </head>

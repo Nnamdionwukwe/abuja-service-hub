@@ -1,0 +1,37 @@
+.float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(37, 211, 102, 0.45);
+}
+.float:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 560px) {
+  .float {
+    right: 14px;
+    bottom: 14px;
+    padding: 12px;
+  }
+  .label {
+    display: none;
+  }
+}
